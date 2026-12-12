@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD23F"/>
+      <stop offset="0.55" stop-color="#F68A0F"/>
+      <stop offset="1" stop-color="#D93A1F"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B4A5E"/>
+      <stop offset="0.6" stop-color="#2B4A5E"/>
+      <stop offset="1" stop-color="#F68A0F"/>
+    </linearGradient>
+  </defs>
+  <!-- roof -->
+  <path d="M8 6h20l-3 9H11z" fill="#6E96AE" stroke="#2B4A5E" stroke-width="2"/>
+  <!-- roof arm -->
+  <path d="M18 15v15" stroke="#2B4A5E" stroke-width="3"/>
+  <!-- electrodes -->
+  <path d="M32 6v22M38 6v22M44 6v22" stroke="url(#glow)" stroke-width="2.5"/>
+  <!-- furnace body -->
+  <path d="M8 31h40v11c0 9-9 16-20 16S8 51 8 42z" fill="#6E96AE" stroke="#2B4A5E" stroke-width="2.5"/>
+  <!-- tapping spout -->
+  <path d="M48 36h8v6h-8" fill="#6E96AE" stroke="#2B4A5E" stroke-width="2.5"/>
+  <!-- molten bath -->
+  <path d="M12 44h32c0 7-7 12-16 12s-16-5-16-12z" fill="url(#bath)"/>
+</svg>
