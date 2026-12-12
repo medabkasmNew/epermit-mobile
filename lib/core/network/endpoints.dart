@@ -8,7 +8,7 @@ class Endpoint {
       this.path,
       this.method, {
         this.requiresAuth = true, // secure by default: public endpoints opt out
-        this.timeout,
+
       });
 
   /// Path relative to [ApiConfig.baseUrl]. Keep the trailing slash: Django
@@ -19,8 +19,6 @@ class Endpoint {
   /// false → no Authorization header, never triggers a token refresh.
   final bool requiresAuth;
 
-  /// Overrides the default timeouts for this endpoint only.
-  final Duration? timeout;
 }
 
 /// Every backend endpoint the app calls. The only place paths are written.
@@ -32,7 +30,6 @@ class Endpoints {
     '/accounts/health/',
     HttpMethod.get,
     requiresAuth: false,
-    timeout: ApiConfig.healthTimeout,
   );
 
   static const login = Endpoint(

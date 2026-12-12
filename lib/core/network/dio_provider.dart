@@ -25,6 +25,21 @@ final dioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
+
+/// Separate Dio for the health flag: its own short timeouts, no interceptors.
+final healthDioProvider = Provider<Dio>((ref) {
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: ApiConfig.baseUrl,
+      connectTimeout: ApiConfig.healthTimeout,
+      sendTimeout: ApiConfig.healthTimeout,
+      receiveTimeout: ApiConfig.healthTimeout,
+    ),
+  );
+  ref.onDispose(dio.close);
+  return dio;
+});
+
 /// Debug-only request log: method, path, status, duration.
 /// Deliberately never prints headers or bodies, so passwords and tokens
 /// cannot leak into the console or crash reports.
