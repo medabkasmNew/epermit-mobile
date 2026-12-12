@@ -4,6 +4,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/endpoints.dart';
 import '../../../core/storage/token_storage.dart';
+import '../data/current_user.dart';
 
 /// Login and logout against the backend. Knows nothing about screens or
 /// session state: it calls the API and handles the tokens.
@@ -45,6 +46,16 @@ class AuthRepository {
       await _api.send(Endpoints.logout, body: {'refresh': refresh});
     } on ApiException {
       // Server unreachable or token already invalid: nothing more to do.
+    }
+  }
+
+  /// The logged-in user. Needs a token: the interceptor attaches it.
+  Future<CurrentUser> whoami() async {
+    final data = await _api.send(Endpoints.whoami);
+    try {
+      return CurrentUser.fromJson(Map<String, dynamic>.from(data as Map));
+    } catch (_) {
+      throw const UnknownException(); // unexpected response shape
     }
   }
 }
