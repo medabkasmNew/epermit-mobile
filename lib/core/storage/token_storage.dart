@@ -67,6 +67,16 @@ class TokenStorage {
     }
     if (failed) throw const StorageException();
   }
+
+  /// Test only: removes just the access token, keeps the refresh token. we using this for debugging and functions testing
+  Future<void> deleteAccess() async {
+    try {
+      await _storage.delete(key: _accessKey);
+    } catch (_) {
+      throw const StorageException();
+    }
+  }
+
 }
 
 final tokenStorageProvider = Provider<TokenStorage>((ref) {
