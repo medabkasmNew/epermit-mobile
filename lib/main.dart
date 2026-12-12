@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/controllers/health/health_notifier.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/presenation/screens/login_screen.dart';
+import 'features/auth/controllers/auth_gate.dart';
+
 
 
 void main() {
@@ -18,7 +19,7 @@ class MyApp extends ConsumerWidget {
 
     return MaterialApp(
       theme: AppTheme.dark,
-      home: const LoginScreen(),
+      home: const AuthGate(),,
     );
   }
 }
