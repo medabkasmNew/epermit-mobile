@@ -39,7 +39,6 @@ final healthDioProvider = Provider<Dio>((ref) {
   ref.onDispose(dio.close);
   return dio;
 });
-
 /// Debug-only request log: method, path, status, duration.
 /// Deliberately never prints headers or bodies, so passwords and tokens
 /// cannot leak into the console or crash reports.
