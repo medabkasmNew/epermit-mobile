@@ -34,3 +34,8 @@ class ApiClient {
 final apiClientProvider = Provider<ApiClient>((ref) {
   return ApiClient(ref.watch(dioProvider));
 });
+
+/// Same client class, backed by the health Dio.
+final healthClientProvider = Provider<ApiClient>((ref) {
+  return ApiClient(ref.watch(healthDioProvider));
+});
