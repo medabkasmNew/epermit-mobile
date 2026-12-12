@@ -45,6 +45,16 @@ class SessionNotifier extends Notifier<SessionStatus> {
     if (_disposed) return;
     state = SessionStatus.expired;
   }
+
+  /// Manual logout: wipe the tokens, then leave the logged-in state.
+  /// If the wipe fails, the error is thrown and the state stays as it is,
+  /// because a token left on the device would log the user back in.
+  Future<void> signOut() async {
+    await _tokens.clear(); // may throw StorageException
+    if (_disposed) return;
+    state = SessionStatus.unauthenticated;
+  }
+
 }
 
 final sessionProvider = NotifierProvider<SessionNotifier, SessionStatus>(SessionNotifier.new);
