@@ -20,9 +20,11 @@ class ApiConfig {
   // ── Health flag ─────────────────────────────────────────────
   /// Shorter than normal requests: a dead server must be detected quickly. for the network flag used in all the app
   static const Duration healthTimeout = Duration(seconds: 4);
+  /// Check interval while the server is answering.
+  static const Duration healthIntervalOnline = Duration(seconds: 5);
 
-  /// How often the health flag is refreshed while the app is in the foreground.
-  static const Duration healthInterval = Duration(seconds: 30);
+  /// Check interval once the server is declared offline. Keeps checking, slower.
+  static const Duration healthIntervalOffline = Duration(seconds: 30);
 
   /// Consecutive failed checks before the flag switches to offline.
   static const int healthFailureThreshold = 2;
