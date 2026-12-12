@@ -5,7 +5,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-
 /// Rounded dark input with a leading icon. Generic: knows nothing about
 /// badges or passwords; the caller configures keyboard, formatters, validation.
 class AppTextField extends StatelessWidget {
@@ -77,12 +76,12 @@ class AppTextField extends StatelessWidget {
         filled: true,
         fillColor: AppColors.surfaceDark,
         contentPadding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.lg + AppSpacing.xs,
+          vertical: AppSizes.fieldVerticalPadding,
           horizontal: AppSpacing.lg,
         ),
         prefixIcon: Padding(
           padding: const EdgeInsets.only(
-            left: AppSpacing.xl,
+            left: AppSpacing.lg,
             right: AppSpacing.md,
           ),
           child: Icon(prefixIcon, color: AppColors.textBody, size: AppSizes.iconMd),

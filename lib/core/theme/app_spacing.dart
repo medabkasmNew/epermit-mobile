@@ -19,7 +19,7 @@ class AppRadius {
 
   static const double sm = 4;
   static const double md = 6; // moved from AppSizes
-  static const double lg = 16;
+  static const double lg = 12;
 }
 
 /// Fixed component dimensions.
@@ -32,13 +32,14 @@ class AppSizes {
 
 
   // Icons
-  static const double iconSm = 17;
-  static const double iconMd = 20;
+  static const double iconSm = 12;
+  static const double iconMd = 18;
   static const double iconLogoFallback = 30;
-  static const double iconXl = 36;
+  static const double iconXl = 26;
+  static const double fieldVerticalPadding = 14; // new
 
   // Buttons
-  static const double buttonHeight = 50;
+  static const double buttonHeight = 46;
 }
 
 /// Animation timings and curves.

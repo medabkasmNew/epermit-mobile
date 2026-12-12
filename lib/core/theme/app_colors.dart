@@ -39,4 +39,5 @@ class AppColors {
   static const Color textSubtle = Color(0xFFD0D0D0);
   static const Color textBody = Color(0xFFE5E5E5);
   static const Color textMuted = Color(0xFFB5B5B5);
+  static const Color successGlow = Color(0x9961C879); // 60 %
 }

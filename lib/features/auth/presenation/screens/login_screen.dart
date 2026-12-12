@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/error_message.dart';
+import '../../../../core/presentation/widgets/app_footer.dart';
 import '../../../../core/presentation/widgets/app_link_button.dart';
 import '../../../../core/presentation/widgets/icon_devider.dart';
 import '../../../../core/presentation/widgets/two_tone_title.dart';
@@ -49,7 +50,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         backgroundColor: AppColors.surface,
         title: const Text('Forgot password'),
         content: const Text(
-          'Contact your HSE / IT administrator to reset your password.',
+          'Contact your HSE / system administrator to reset your password.',
           style: AppTextStyles.fieldText,
         ),
         actions: [
@@ -83,53 +84,71 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         backgroundColor: AppColors.appBackground,
         body: AuthBackground(
           child: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const SizedBox(height: AppSpacing.xxxl),
-                            const BrandHeader(),
-                            const Spacer(flex: 3),
-                            const TwoToneTitle(lead: 'e', accent: 'Permit'),
-                            const SizedBox(height: AppSpacing.sm),
-                            const Text(
-                              'Electronic Permit to Work',
-                              style: AppTextStyles.authSubtitle,
+            child: Column(
+              children: [
+                // Header: outside the padded area, so the logos reach the corners.
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    AppSpacing.sm,
+                    AppSpacing.md,
+                    0,
+                  ),
+                  child: BrandHeader(),
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight,
+                            maxWidth: _maxContentWidth,
+                          ),
+                          child: IntrinsicHeight(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const Spacer(flex: 4),
+                                const TwoToneTitle(lead: 'e', accent: 'Permit'),
+                                const SizedBox(height: AppSpacing.xs),
+                                const Text(
+                                  'Electronic Permit to Work system',
+                                  style: AppTextStyles.authSubtitle,
+                                ),
+                                // Guaranteed gap between the title block and the form.
+                                const SizedBox(height: AppSpacing.xxl),
+                                const Spacer(flex: 3),
+                                LoginForm(
+                                  formKey: _formKey,
+                                  badgeController: _badgeController,
+                                  passwordController: _passwordController,
+                                  isLoading: login.isLoading,
+                                  errorMessage: _messageToShow(login, session),
+                                  onSubmit: _submit,
+                                  onForgotPassword: _showForgotPassword,
+                                ),
+                                const SizedBox(height: AppSpacing.xxl),
+                                const IconDivider(icon: Icons.verified_user_outlined),
+                                const SizedBox(height: AppSpacing.sm),
+                                const Text(
+                                  'Together for a Safe Workplace',
+                                  style: AppTextStyles.tagline,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: AppSpacing.md),
+                                const AppFooter(),
+                                const SizedBox(height: AppSpacing.md),
+                              ],
                             ),
-                            const Spacer(flex: 4),
-                            LoginForm(
-                              formKey: _formKey,
-                              badgeController: _badgeController,
-                              passwordController: _passwordController,
-                              isLoading: login.isLoading,
-                              errorMessage: _messageToShow(login, session),
-                              onSubmit: _submit,
-                              onForgotPassword: _showForgotPassword,
-                            ),
-                            const SizedBox(height: AppSpacing.xxxl),
-                            const IconDivider(icon: Icons.verified_user_outlined),
-                            const SizedBox(height: AppSpacing.md),
-                            const Text(
-                              'Together for a Safe Workplace',
-                              style: AppTextStyles.fieldHint,
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: AppSpacing.xxl),
-                          ],
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
         ),

@@ -19,7 +19,7 @@ class MyApp extends ConsumerWidget {
 
     return MaterialApp(
       theme: AppTheme.dark,
-      home: const AuthGate(),,
+      home: const AuthGate(),
     );
   }
 }
