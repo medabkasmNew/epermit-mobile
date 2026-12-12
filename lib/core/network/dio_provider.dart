@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../session/session_notifier.dart';
 import '../storage/token_storage.dart';
 import 'api_config.dart';
 import 'auth_interceptor.dart';
@@ -20,7 +21,13 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  dio.interceptors.add(AuthInterceptor(ref.read(tokenStorageProvider)));
+  dio.interceptors.add(
+    AuthInterceptor(
+      dio: dio,
+      tokens: ref.read(tokenStorageProvider),
+      onSessionExpired: () => ref.read(sessionProvider.notifier).expire(),
+    ),
+  );
 
   ref.onDispose(dio.close);
   return dio;
