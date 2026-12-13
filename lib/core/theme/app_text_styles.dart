@@ -59,4 +59,11 @@ class AppTextStyles {
     letterSpacing: 0.3,
   );
 
+  // ── Navigation ──────────────────────────────────────────────
+  static const TextStyle navLabel = TextStyle(
+    color: AppColors.textSubtle,
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+  );
+
 }
