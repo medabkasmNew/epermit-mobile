@@ -15,6 +15,19 @@ class CurrentUser {
   final int level;
 
   String get fullName => '$firstName $lastName'.trim();
+  /// First letter of the first name + first letter of the last name, uppercase.
+  /// Falls back to the badge number's first character, then "?".
+  String get initials {
+    String first(String s) {
+      final t = s.trim();
+      return t.isEmpty ? '' : String.fromCharCode(t.runes.first).toUpperCase();
+    }
+
+    final result = first(firstName) + first(lastName);
+    if (result.isNotEmpty) return result;
+    final fromBadge = first(badgeNumber);
+    return fromBadge.isNotEmpty ? fromBadge : '?';
+  }
 
   /// Throws (TypeError) if a field has the wrong type; the repository turns
   /// that into an UnknownException.

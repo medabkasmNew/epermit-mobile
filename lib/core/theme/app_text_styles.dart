@@ -66,4 +66,11 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
   );
 
+  static const TextStyle avatarInitials = TextStyle(
+    color: AppColors.textPrimary,
+    fontSize: 34,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1,
+  );
+
 }

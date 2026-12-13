@@ -45,6 +45,13 @@ class AppSizes {
   static const double bottomNavHeight = 64;
   static const double navIndicatorWidth = 36;
   static const double navIndicatorHeight = 3;
+
+  // Profile
+  static const double avatarSize = 88;
+  static const double avatarRing = 3;
+  static const double cameraButtonSize = 28;
+  static const double cameraIconSize = 15;
+
 }
 
 /// Animation timings and curves.
