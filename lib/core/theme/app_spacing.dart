@@ -21,6 +21,7 @@ class AppRadius {
   static const double md = 6; // moved from AppSizes
   static const double lg = 12;
   static const double xl = 24;
+  static const double pill = 28;
 }
 
 /// Fixed component dimensions.
@@ -54,6 +55,10 @@ class AppSizes {
   static const double profileTopBarHeight = 44;
   static const double notificationButton = 38;
   static const double profileHeaderCurve = 28;
+  static const double statIcon = 28;
+  static const double statDividerHeight = 40;
+  static const double menuTileHeight = 56;
+  static const double menuIconCircle = 40;
 
 }
 

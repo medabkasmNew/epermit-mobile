@@ -41,4 +41,7 @@ class AppColors {
   static const Color textMuted = Color(0xFFB5B5B5);
   static const Color successGlow = Color(0xFFFF2638); // 60 %
 
+  static const Color dangerSurface = Color(0x33E5262B); // 20 %, tint behind logout
+  static const Color dangerLine = Color(0x80E5262B);    // 50 %, logout border
+
 }

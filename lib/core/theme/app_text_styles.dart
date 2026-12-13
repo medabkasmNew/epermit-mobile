@@ -90,5 +90,21 @@ class AppTextStyles {
     color: AppColors.textSubtle,
     fontSize: 15,
   );
+  static const TextStyle statLabel = TextStyle(
+    color: AppColors.textMuted,
+    fontSize: 12,
+  );
+
+  static const TextStyle statValue = TextStyle(
+    color: AppColors.textPrimary,
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+  );
+
+  static const TextStyle menuLabel = TextStyle(
+    color: AppColors.textPrimary,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+  );
 
 }
