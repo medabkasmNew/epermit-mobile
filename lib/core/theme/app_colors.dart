@@ -26,7 +26,7 @@ class AppColors {
   static const Color primaryStrong = Color(0xD9E5A82A); // 85 %
   static const Color primaryLine = Color(0x99E5A82A);   // 60 %
   static const Color primaryFaint = Color(0x59E5A82A);  // 35 %
-
+  static const Color brandRed = Color(0xFFE31E24); // Tosyali logo red (titles, accents)
   // ── Status ──────────────────────────────────────────────────
   static const Color success = Color(0xFF61C879);
   static const Color warning = Color(0xFFF68A0F);
@@ -39,5 +39,6 @@ class AppColors {
   static const Color textSubtle = Color(0xFFD0D0D0);
   static const Color textBody = Color(0xFFE5E5E5);
   static const Color textMuted = Color(0xFFB5B5B5);
-  static const Color successGlow = Color(0x9961C879); // 60 %
+  static const Color successGlow = Color(0xFFFF2638); // 60 %
+
 }

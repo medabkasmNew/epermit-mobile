@@ -29,7 +29,7 @@ class AppSizes {
   // Lines
   static const double borderWidth = 1;
   static const double accentLineHeight = 2;
-
+  static const double accentBarWidth = 3;
 
   // Icons
   static const double iconSm = 12;

@@ -14,7 +14,7 @@ class TwoToneTitle extends StatelessWidget {
     required this.lead,
     required this.accent,
     this.style,
-    this.accentColor = AppColors.primary,
+    this.accentColor = AppColors.brandRed,
     this.textAlign = TextAlign.start,
   });
 

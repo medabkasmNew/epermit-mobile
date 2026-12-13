@@ -16,8 +16,10 @@ class AppTextStyles {
   authTitle.copyWith(color: AppColors.primary);
 
   static const TextStyle authSubtitle = TextStyle(
-      color: AppColors.textSubtle,
-      fontSize: 15,
+    color: AppColors.textPrimary,
+    fontSize: 17,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.1,
   );
   static const TextStyle tagline = TextStyle(
     color: AppColors.textMuted,

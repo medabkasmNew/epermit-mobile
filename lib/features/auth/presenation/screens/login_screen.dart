@@ -1,7 +1,9 @@
+import 'package:epermit/core/presentation/widgets/text_scrim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/error_message.dart';
+import '../../../../core/presentation/widgets/accent_bar.dart';
 import '../../../../core/presentation/widgets/app_footer.dart';
 import '../../../../core/presentation/widgets/app_link_button.dart';
 import '../../../../core/presentation/widgets/icon_devider.dart';
@@ -111,11 +113,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 const Spacer(flex: 4),
-                                const TwoToneTitle(lead: 'e', accent: 'Permit'),
-                                const SizedBox(height: AppSpacing.xs),
-                                const Text(
-                                  'Electronic Permit to Work system',
-                                  style: AppTextStyles.authSubtitle,
+                                TextScrim(
+                                    child : AccentBar(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: const [
+                                          TwoToneTitle(
+                                            lead: 'e',
+                                            accent: 'Permit',
+                                            accentColor: AppColors.brandRed,
+                                          ),
+                                          SizedBox(height: AppSpacing.xs),
+                                          Text(
+                                            "A Safer Workplace Through Digital Permitting",
+                                            style: AppTextStyles.authSubtitle,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                 ),
                                 // Guaranteed gap between the title block and the form.
                                 const SizedBox(height: AppSpacing.xxl),
