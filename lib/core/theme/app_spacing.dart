@@ -51,6 +51,9 @@ class AppSizes {
   static const double avatarRing = 3;
   static const double cameraButtonSize = 28;
   static const double cameraIconSize = 15;
+  static const double profileTopBarHeight = 44;
+  static const double notificationButton = 38;
+  static const double profileHeaderCurve = 28;
 
 }
 

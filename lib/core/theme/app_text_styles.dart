@@ -73,4 +73,22 @@ class AppTextStyles {
     letterSpacing: 1,
   );
 
+  // ── Profile ─────────────────────────────────────────────────
+  static const TextStyle appBarTitle = TextStyle(
+    color: AppColors.textPrimary,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+  );
+
+  static const TextStyle profileName = TextStyle(
+    color: AppColors.textPrimary,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+  );
+
+  static const TextStyle profileRole = TextStyle(
+    color: AppColors.textSubtle,
+    fontSize: 15,
+  );
+
 }
