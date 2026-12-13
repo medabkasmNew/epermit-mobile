@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/controllers/health/health_notifier.dart';
+import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/controllers/auth_gate.dart';
-
-
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -17,9 +15,9 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(healthProvider); // keeps the health checks running for the whole app
 
-    return MaterialApp(
+    return MaterialApp.router(
       theme: AppTheme.dark,
-      home: const AuthGate(),
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

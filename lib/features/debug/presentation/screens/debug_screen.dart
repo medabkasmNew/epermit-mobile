@@ -12,14 +12,14 @@ import '../../../auth/controllers/logout_notifier.dart';
 
 /// TEMPORARY test panel for the infrastructure: health, session, tokens,
 /// whoami, refresh and logout. Replaced by the real home later.
-class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key});
+class DebugScreen extends ConsumerStatefulWidget {
+  const DebugScreen ({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<DebugScreen > createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
+class _HomeScreenState extends ConsumerState<DebugScreen> {
   final List<String> _log = [];
   String _tokenInfo = '...';
 
