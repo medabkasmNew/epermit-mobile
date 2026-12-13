@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/session/session_notifier.dart';
 import '../../../../core/theme/app_colors.dart';
 
-import '../../home/presentations/screens/home_screen.dart';
+import '../../debug/presentation/screens/debug_screen.dart';
 import '../presenation/screens/login_screen.dart';
 
 
