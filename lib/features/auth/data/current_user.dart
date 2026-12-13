@@ -5,16 +5,17 @@ class CurrentUser {
     required this.firstName,
     required this.lastName,
     required this.role,
-    required this.level,
   });
 
   final String badgeNumber;
   final String firstName;
   final String lastName;
+
+  /// Text shown as is: whatever the backend sends.
   final String role;
-  final int level;
 
   String get fullName => '$firstName $lastName'.trim();
+
   /// First letter of the first name + first letter of the last name, uppercase.
   /// Falls back to the badge number's first character, then "?".
   String get initials {
@@ -29,13 +30,12 @@ class CurrentUser {
     return fromBadge.isNotEmpty ? fromBadge : '?';
   }
 
-  /// Throws (TypeError) if a field has the wrong type; the repository turns
-  /// that into an UnknownException.
+  /// A wrong type on the badge throws; the repository turns that into an
+  /// UnknownException.
   factory CurrentUser.fromJson(Map<String, dynamic> json) => CurrentUser(
     badgeNumber: json['badge_number'] as String,
     firstName: (json['first_name'] as String?) ?? '',
     lastName: (json['last_name'] as String?) ?? '',
-    role: json['role'] as String,
-    level: json['level'] as int,
+    role: (json['role'] as String?) ?? '',
   );
 }
