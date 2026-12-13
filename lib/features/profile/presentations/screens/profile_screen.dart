@@ -74,7 +74,7 @@ class _Content extends ConsumerWidget {
                   stats: [
                     ProfileStat(
                       icon: Icons.badge_outlined,
-                      label: 'Badge Number',
+                      label: 'Badge',
                       value: user.badgeNumber,
                     ),
                     ProfileStat(
@@ -117,12 +117,12 @@ class _Content extends ConsumerWidget {
                       : () => ref.read(logoutProvider.notifier).logout(),
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                ProfileFooter(
+                /*ProfileFooter(
                   text: AppInfo.footerText,
                   // Hidden entry to the debug panel, in debug builds only.
                   onLongPress:
                   kDebugMode ? () => context.push(AppRoutes.debug) : null,
-                ),
+                ), */
                 const SizedBox(height: AppSpacing.xl),
               ],
             ),
