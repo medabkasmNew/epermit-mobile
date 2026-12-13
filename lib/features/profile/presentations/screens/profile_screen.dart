@@ -57,19 +57,23 @@ class _Content extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loggingOut = ref.watch(logoutProvider).isLoading;
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          ProfileHeader(
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: ProfileHeader(
             name: user.fullName.isEmpty ? user.badgeNumber : user.fullName,
             role: user.role,
             initials: user.initials,
+            // Hidden entry to the debug panel, in debug builds only.
+            onLongPress: kDebugMode ? () => context.push(AppRoutes.debug) : null,
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        ),
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               children: [
-                const SizedBox(height: AppSpacing.lg),
                 ProfileStatsRow(
                   stats: [
                     ProfileStat(
@@ -89,7 +93,8 @@ class _Content extends ConsumerWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.xl),
+                const SizedBox(height: AppSpacing.xl), // minimum gap
+                const Spacer(),
                 ProfileMenuTile(
                   icon: Icons.phone_outlined,
                   label: 'Contact',
@@ -116,19 +121,11 @@ class _Content extends ConsumerWidget {
                       ? null
                       : () => ref.read(logoutProvider.notifier).logout(),
                 ),
-                const SizedBox(height: AppSpacing.xl),
-                /*ProfileFooter(
-                  text: AppInfo.footerText,
-                  // Hidden entry to the debug panel, in debug builds only.
-                  onLongPress:
-                  kDebugMode ? () => context.push(AppRoutes.debug) : null,
-                ), */
-                const SizedBox(height: AppSpacing.xl),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

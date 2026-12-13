@@ -59,6 +59,8 @@ class AppSizes {
   static const double statDividerHeight = 40;
   static const double menuTileHeight = 56;
   static const double menuIconCircle = 40;
+  static const double tileShadowBlur = 14;
+  static const double tileShadowOffset = 6;
 
 }
 

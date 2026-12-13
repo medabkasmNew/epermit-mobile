@@ -44,4 +44,14 @@ class AppColors {
   static const Color dangerSurface = Color(0x33E5262B); // 20 %, tint behind logout
   static const Color dangerLine = Color(0x80E5262B);    // 50 %, logout border
 
+  // ── Raised surfaces (3D tiles) ──────────────────────────────
+  static const Color surfaceRaisedTop = Color(0xFF2B2E2E);
+  static const Color surfaceRaisedBottom = Color(0xFF151717);
+  static const Color rimLight = Color(0x55FFFFFF);  // lit top edge
+  static const Color rimFaint = Color(0x14FFFFFF);  // bottom edge
+  static const Color shadow = Color(0x99000000);
+
+  static const Color dangerRaisedTop = Color(0xFF3A1417);
+  static const Color dangerRaisedBottom = Color(0xFF1C0A0C);
+
 }

@@ -17,6 +17,7 @@ class ProfileHeader extends StatelessWidget {
     required this.initials,
     this.onCameraTap,
     this.onNotificationsTap,
+    this.onLongPress,
   });
 
   final String name;
@@ -25,58 +26,64 @@ class ProfileHeader extends StatelessWidget {
   final VoidCallback? onCameraTap;
   final VoidCallback? onNotificationsTap;
 
+  /// Hidden gesture on the whole header (used for the debug panel).
+  final VoidCallback? onLongPress;
+
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: const _CurvedBottomClipper(AppSizes.profileHeaderCurve),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: _Backdrop()),
-          SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSizes.profileHeaderCurve + AppSpacing.md,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _TopBar(onNotificationsTap: onNotificationsTap),
-                  const SizedBox(height: AppSpacing.xl),
-                  ProfileAvatar(initials: initials, onCameraTap: onCameraTap),
-                  const SizedBox(height: AppSpacing.lg),
-                  Text(
-                    name,
-                    style: AppTextStyles.profileName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    role,
-                    style: AppTextStyles.profileRole,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Container(
-                    width: 60,
-                    height: AppSizes.accentLineHeight + 1,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
+    return GestureDetector(
+      onLongPress: onLongPress,
+      child: ClipPath(
+        clipper: const _CurvedBottomClipper(AppSizes.profileHeaderCurve),
+        child: Stack(
+          children: [
+            const Positioned.fill(child: _Backdrop()),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSizes.profileHeaderCurve + AppSpacing.md,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _TopBar(onNotificationsTap: onNotificationsTap),
+                    const SizedBox(height: AppSpacing.xl),
+                    ProfileAvatar(initials: initials, onCameraTap: onCameraTap),
+                    const SizedBox(height: AppSpacing.lg),
+                    Text(
+                      name,
+                      style: AppTextStyles.profileName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      role,
+                      style: AppTextStyles.profileRole,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Container(
+                      width: 60,
+                      height: AppSizes.accentLineHeight + 1,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
