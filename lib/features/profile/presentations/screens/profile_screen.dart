@@ -4,15 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/network/error_message.dart';
-import '../../../../core/presentation/widgets/app_info.dart';
 import '../../../../core/presentation/widgets/app_link_button.dart';
+import '../../../../core/presentation/widgets/corner_accent.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../auth/controllers/current_user_notifier.dart';
 import '../../../auth/controllers/logout_notifier.dart';
 import '../../../auth/data/current_user.dart';
-import '../widgets/profile_footer.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
 import '../widgets/profile_stats_row.dart';
@@ -34,15 +33,26 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      body: user.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(color: AppColors.primary),
-        ),
-        error: (error, _) => _LoadError(
-          message: errorMessage(error),
-          onRetry: () => ref.read(currentUserProvider.notifier).reload(),
-        ),
-        data: (u) => u == null ? const SizedBox.shrink() : _Content(user: u),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Behind the content: the tiles sit on top of it.
+          const Positioned(
+            right: 0,
+            bottom: 0,
+            child: CornerAccent(corner: AccentCorner.bottomRight, size: 200),
+          ),
+          user.when(
+            loading: () => const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            ),
+            error: (error, _) => _LoadError(
+              message: errorMessage(error),
+              onRetry: () => ref.read(currentUserProvider.notifier).reload(),
+            ),
+            data: (u) => u == null ? const SizedBox.shrink() : _Content(user: u),
+          ),
+        ],
       ),
     );
   }
@@ -64,6 +74,7 @@ class _Content extends ConsumerWidget {
             name: user.fullName.isEmpty ? user.badgeNumber : user.fullName,
             role: user.role,
             initials: user.initials,
+            subtitle: 'TOSYALI ALGERIE',
             // Hidden entry to the debug panel, in debug builds only.
             onLongPress: kDebugMode ? () => context.push(AppRoutes.debug) : null,
           ),
@@ -71,7 +82,12 @@ class _Content extends ConsumerWidget {
         SliverFillRemaining(
           hasScrollBody: false,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.sm,
+              AppSpacing.lg,
+              AppSpacing.md,
+            ),
             child: Column(
               children: [
                 ProfileStatsRow(
@@ -96,18 +112,6 @@ class _Content extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.xl), // minimum gap
                 const Spacer(),
                 ProfileMenuTile(
-                  icon: Icons.phone_outlined,
-                  label: 'Contact',
-                  onTap: () => context.go(AppRoutes.contact),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                ProfileMenuTile(
-                  icon: Icons.info_outline,
-                  label: 'About',
-                  onTap: () => context.go(AppRoutes.about),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                ProfileMenuTile(
                   icon: Icons.lock_outline,
                   label: 'Change Password',
                   onTap: () => context.go(AppRoutes.changePassword),
@@ -120,6 +124,26 @@ class _Content extends ConsumerWidget {
                   onTap: loggingOut
                       ? null
                       : () => ref.read(logoutProvider.notifier).logout(),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ProfileMenuTile(
+                        icon: Icons.phone_outlined,
+                        label: 'Contact',
+                        onTap: () => context.go(AppRoutes.contact),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: ProfileMenuTile(
+                        icon: Icons.info_outline,
+                        label: 'About',
+                        onTap: () => context.go(AppRoutes.about),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

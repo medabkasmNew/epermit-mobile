@@ -100,21 +100,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 Expanded(
                   child: LayoutBuilder(
-                    builder: (context, constraints) => SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
-                      child: Center(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.xxl,
+                        ),
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
                             minHeight: constraints.maxHeight,
-                            maxWidth: _maxContentWidth,
                           ),
-                          child: IntrinsicHeight(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const Spacer(flex: 4),
-                                TextScrim(
-                                    child : AccentBar(
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                maxWidth: _maxContentWidth,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  TextScrim(
+                                    child: AccentBar(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: const [
@@ -131,36 +137,46 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         ],
                                       ),
                                     ),
-                                ),
-                                // Guaranteed gap between the title block and the form.
-                                const SizedBox(height: AppSpacing.xxl),
-                                const Spacer(flex: 3),
-                                LoginForm(
-                                  formKey: _formKey,
-                                  badgeController: _badgeController,
-                                  passwordController: _passwordController,
-                                  isLoading: login.isLoading,
-                                  errorMessage: _messageToShow(login, session),
-                                  onSubmit: _submit,
-                                  onForgotPassword: _showForgotPassword,
-                                ),
-                                const SizedBox(height: AppSpacing.xxl),
-                                const IconDivider(icon: Icons.verified_user_outlined),
-                                const SizedBox(height: AppSpacing.sm),
-                                const Text(
-                                  'Together for a Safe Workplace',
-                                  style: AppTextStyles.tagline,
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: AppSpacing.md),
-                                const AppFooter(),
-                                const SizedBox(height: AppSpacing.md),
-                              ],
+                                  ),
+
+                                  const SizedBox(height: AppSpacing.xxl),
+
+                                  LoginForm(
+                                    formKey: _formKey,
+                                    badgeController: _badgeController,
+                                    passwordController: _passwordController,
+                                    isLoading: login.isLoading,
+                                    errorMessage: _messageToShow(login, session),
+                                    onSubmit: _submit,
+                                    onForgotPassword: _showForgotPassword,
+                                  ),
+
+                                  const SizedBox(height: AppSpacing.xxl),
+
+                                  const IconDivider(
+                                    icon: Icons.verified_user_outlined,
+                                  ),
+
+                                  const SizedBox(height: AppSpacing.sm),
+
+                                  const Text(
+                                    'Together for a Safe Workplace',
+                                    style: AppTextStyles.tagline,
+                                    textAlign: TextAlign.center,
+                                  ),
+
+                                  const SizedBox(height: AppSpacing.md),
+
+                                  const AppFooter(),
+
+                                  const SizedBox(height: AppSpacing.md),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
               ],

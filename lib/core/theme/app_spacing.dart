@@ -49,7 +49,7 @@ class AppSizes {
 
   // Profile
   static const double avatarSize = 88;
-  static const double avatarRing = 3;
+  static const double avatarRing = 4;
   static const double cameraButtonSize = 28;
   static const double cameraIconSize = 15;
   static const double profileTopBarHeight = 44;
@@ -61,6 +61,8 @@ class AppSizes {
   static const double menuIconCircle = 40;
   static const double tileShadowBlur = 14;
   static const double tileShadowOffset = 6;
+  static const double accentPillWidth = 48;
+  static const double accentPillHeight = 4;
 
 }
 

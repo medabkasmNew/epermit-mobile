@@ -26,19 +26,39 @@ class ProfileAvatar extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none, // the camera button overlaps the ring
         children: [
+          // Outer circle: the gold gradient ring (its padding is the ring width).
           Container(
             width: AppSizes.avatarSize,
             height: AppSizes.avatarSize,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
+            padding: const EdgeInsets.all(AppSizes.avatarRing),
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.surfaceDark,
-              border: Border.all(
-                color: AppColors.primary,
-                width: AppSizes.avatarRing,
+              gradient: LinearGradient(
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+                colors: [AppColors.primary, AppColors.primaryDeep],
               ),
+              boxShadow: [
+                // Soft gold halo around the ring.
+                BoxShadow(
+                  color: AppColors.primaryFaint,
+                  blurRadius: 24,
+                  spreadRadius: 2,
+                ),
+              ],
             ),
-            child: Text(initials, style: AppTextStyles.avatarInitials),
+            // Inner circle: dark, slightly lighter in the middle.
+            child: Container(
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  radius: 0.9,
+                  colors: [AppColors.surfaceRaisedTop, AppColors.surfaceDark],
+                ),
+              ),
+              child: Text(initials, style: AppTextStyles.avatarInitials),
+            ),
           ),
           Positioned(
             right: -AppSpacing.xs,

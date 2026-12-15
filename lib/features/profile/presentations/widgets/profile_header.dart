@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-
+import '../../../../core/presentation/widgets/brand_devider.dart';
 import '../../../../core/presentation/widgets/two_tone_title.dart';
 import '../../../../core/theme/app_assets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import 'profile_avatar.dart';
+import 'role_pill.dart';
 
-/// Top area of the profile page: photo backdrop, top bar (logo, title, bell),
-/// avatar, name and role, with a curved bottom edge.
+/// Compact profile header with photo backdrop and curved gold accent.
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     super.key,
@@ -18,6 +18,7 @@ class ProfileHeader extends StatelessWidget {
     this.onCameraTap,
     this.onNotificationsTap,
     this.onLongPress,
+    required this.subtitle,
   });
 
   final String name;
@@ -29,61 +30,91 @@ class ProfileHeader extends StatelessWidget {
   /// Hidden gesture on the whole header (used for the debug panel).
   final VoidCallback? onLongPress;
 
+  /// Text of the line under the role pill.
+  final String subtitle;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onLongPress: onLongPress,
-      child: ClipPath(
-        clipper: const _CurvedBottomClipper(AppSizes.profileHeaderCurve),
-        child: Stack(
-          children: [
-            const Positioned.fill(child: _Backdrop()),
-            SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.sm,
-                  AppSpacing.md,
-                  AppSizes.profileHeaderCurve + AppSpacing.md,
+      child: Stack(
+        children: [
+          ClipPath(
+            clipper: const _CurvedBottomClipper(
+              AppSizes.profileHeaderCurve,
+            ),
+            child: Stack(
+              children: [
+                const Positioned.fill(child: _Backdrop()),
+
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.md,
+                      AppSpacing.xs,
+                      AppSpacing.md,
+                      AppSizes.profileHeaderCurve + AppSpacing.xs,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _TopBar(
+                          onNotificationsTap: onNotificationsTap,
+                        ),
+
+                        const SizedBox(height: AppSpacing.sm),
+
+                        // Compact avatar.
+                        SizedBox(
+                          width: 64,
+                          height: 64,
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            child: ProfileAvatar(
+                              initials: initials,
+                              onCameraTap: onCameraTap,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: AppSpacing.sm),
+
+                        Text(
+                          name,
+                          style: AppTextStyles.profileName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                        ),
+
+                        const SizedBox(height: AppSpacing.xs),
+
+                        // Role with its own icon, then the brand line.
+                        RolePill(role: role),
+
+                        const SizedBox(height: AppSpacing.sm),
+
+                        BrandDivider(text: subtitle),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _TopBar(onNotificationsTap: onNotificationsTap),
-                    const SizedBox(height: AppSpacing.xl),
-                    ProfileAvatar(initials: initials, onCameraTap: onCameraTap),
-                    const SizedBox(height: AppSpacing.lg),
-                    Text(
-                      name,
-                      style: AppTextStyles.profileName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      role,
-                      style: AppTextStyles.profileRole,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Container(
-                      width: 60,
-                      height: AppSizes.accentLineHeight + 1,
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(AppRadius.sm),
-                      ),
-                    ),
-                  ],
+              ],
+            ),
+          ),
+
+          // Gold curve painted outside the clip.
+          const Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _SwooshPainter(
+                  AppSizes.profileHeaderCurve,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -112,12 +143,14 @@ class _TopBar extends StatelessWidget {
               errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             ),
           ),
+
           const TwoToneTitle(
             lead: 'e',
             accent: 'Permit',
             accentColor: AppColors.brandRed,
             style: AppTextStyles.appBarTitle,
           ),
+
           Align(
             alignment: Alignment.centerRight,
             child: Semantics(
@@ -126,7 +159,9 @@ class _TopBar extends StatelessWidget {
               child: Material(
                 color: AppColors.surfaceDark,
                 shape: const CircleBorder(
-                  side: BorderSide(color: AppColors.border),
+                  side: BorderSide(
+                    color: AppColors.border,
+                  ),
                 ),
                 child: InkWell(
                   customBorder: const CircleBorder(),
@@ -150,7 +185,7 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// Photo darkened from the top, fading into the page background at the bottom.
+/// Photo darkened from the top, fading into the page background.
 class _Backdrop extends StatelessWidget {
   const _Backdrop();
 
@@ -165,6 +200,7 @@ class _Backdrop extends StatelessWidget {
           alignment: Alignment.center,
           errorBuilder: (_, __, ___) => const SizedBox.shrink(),
         ),
+
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -184,7 +220,26 @@ class _Backdrop extends StatelessWidget {
   }
 }
 
-/// Cuts the bottom edge into a gentle curve.
+/// Shared curve geometry for clipping and painting.
+class _Curve {
+  const _Curve(this.start, this.control, this.end);
+
+  factory _Curve.of(Size size, double depth) => _Curve(
+    Offset(0, size.height - depth),
+    Offset(size.width * 0.5, size.height + depth * 0.4),
+    Offset(size.width, size.height - depth * 1.4),
+  );
+
+  final Offset start;
+  final Offset control;
+  final Offset end;
+
+  Path get line => Path()
+    ..moveTo(start.dx, start.dy)
+    ..quadraticBezierTo(control.dx, control.dy, end.dx, end.dy);
+}
+
+/// Cuts the bottom edge along the curve.
 class _CurvedBottomClipper extends CustomClipper<Path> {
   const _CurvedBottomClipper(this.depth);
 
@@ -192,14 +247,11 @@ class _CurvedBottomClipper extends CustomClipper<Path> {
 
   @override
   Path getClip(Size size) {
+    final c = _Curve.of(size, depth);
+
     return Path()
-      ..lineTo(0, size.height - depth)
-      ..quadraticBezierTo(
-        size.width * 0.5,
-        size.height + depth * 0.4,
-        size.width,
-        size.height - depth * 1.4,
-      )
+      ..lineTo(c.start.dx, c.start.dy)
+      ..quadraticBezierTo(c.control.dx, c.control.dy, c.end.dx, c.end.dy)
       ..lineTo(size.width, 0)
       ..close();
   }
@@ -207,4 +259,49 @@ class _CurvedBottomClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant _CurvedBottomClipper oldClipper) =>
       oldClipper.depth != depth;
+}
+
+/// Gold line along the curve with a soft glow.
+class _SwooshPainter extends CustomPainter {
+  const _SwooshPainter(this.depth);
+
+  final double depth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = _Curve.of(size, depth).line;
+
+    final shader = const LinearGradient(
+      colors: [
+        Colors.transparent,
+        AppColors.primaryLine,
+        AppColors.primary,
+      ],
+      stops: [0.0, 0.55, 1.0],
+    ).createShader(Offset.zero & size);
+
+    // Glow.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = shader
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+    );
+
+    // Crisp gold line.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = shader
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SwooshPainter oldDelegate) =>
+      oldDelegate.depth != depth;
 }

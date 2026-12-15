@@ -107,4 +107,16 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
   );
 
+  static const TextStyle rolePill = TextStyle(
+    color: AppColors.primary,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+  );
+  static const TextStyle brandLine = TextStyle(
+    color: AppColors.textSubtle,
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 3,
+  );
+
 }

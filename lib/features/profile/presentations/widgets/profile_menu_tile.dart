@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -13,22 +14,27 @@ class ProfileMenuTile extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.danger = false,
+    this.size,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
   final bool danger;
+  final double? size;
 
   @override
   Widget build(BuildContext context) {
     final accent = danger ? AppColors.danger : AppColors.primary;
-    final fillTop = danger ? AppColors.dangerRaisedTop : AppColors.surfaceRaisedTop;
-    final fillBottom = danger ? AppColors.dangerRaisedBottom : AppColors.surfaceRaisedBottom;
+    final fillTop =
+    danger ? AppColors.dangerRaisedTop : AppColors.surfaceRaisedTop;
+    final fillBottom =
+    danger ? AppColors.dangerRaisedBottom : AppColors.surfaceRaisedBottom;
     final rimTop = danger ? AppColors.dangerLine : AppColors.rimLight;
 
     return Container(
       // Outer layer: a 1 dp gradient rim (bright on top, faint below) + drop shadow.
+
       padding: const EdgeInsets.all(AppSizes.borderWidth),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -46,7 +52,8 @@ class ProfileMenuTile extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.pill - AppSizes.borderWidth),
+        borderRadius:
+        BorderRadius.circular(AppRadius.pill - AppSizes.borderWidth),
         child: Material(
           type: MaterialType.transparency,
           child: Ink(
@@ -61,9 +68,11 @@ class ProfileMenuTile extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               child: SizedBox(
-                height: AppSizes.menuTileHeight,
+                height: size ?? AppSizes.menuTileHeight,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                  ),
                   child: Row(
                     children: [
                       _IconDisc(icon: icon, color: accent),
@@ -72,13 +81,17 @@ class ProfileMenuTile extends StatelessWidget {
                         child: Text(
                           label,
                           style: AppTextStyles.menuLabel.copyWith(
-                            color: danger ? AppColors.danger : AppColors.textPrimary,
+                            color: danger
+                                ? AppColors.danger
+                                : AppColors.textPrimary,
                           ),
                         ),
                       ),
                       Icon(
                         Icons.chevron_right,
-                        color: danger ? AppColors.danger : AppColors.textSubtle,
+                        color: danger
+                            ? AppColors.danger
+                            : AppColors.textSubtle,
                       ),
                       const SizedBox(width: AppSpacing.sm),
                     ],

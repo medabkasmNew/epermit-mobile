@@ -53,5 +53,6 @@ class AppColors {
 
   static const Color dangerRaisedTop = Color(0xFF3A1417);
   static const Color dangerRaisedBottom = Color(0xFF1C0A0C);
+  static const Color primaryDeep = Color(0xFF8A6414); // dark end of the gold ring
 
 }
