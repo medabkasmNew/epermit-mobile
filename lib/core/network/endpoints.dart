@@ -55,4 +55,10 @@ class Endpoints {
     HttpMethod.get,
     // requiresAuth defaults to true
   );
+
+  static const profile = Endpoint('/accounts/profile/', HttpMethod.get);
+
+  // Same address, different method: uploads the new picture (multipart).
+  static const profilePicUpdate = Endpoint('/accounts/profile/', HttpMethod.patch);
+
 }
