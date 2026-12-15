@@ -8,9 +8,13 @@ import '../../../../core/theme/app_text_styles.dart';
 
 /// Gold-outlined pill with the role's icon and the role text.
 class RolePill extends StatelessWidget {
-  const RolePill({super.key, required this.role});
+  const RolePill({super.key, required this.role, required this.label});
 
+  /// The stored key (e.g. "team_leader"): picks the icon.
   final String role;
+
+  /// The readable text (e.g. "Team leader"): shown in the pill.
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +23,9 @@ class RolePill extends StatelessWidget {
         horizontal: AppSpacing.lg,
         vertical: AppSpacing.xs,
       ),
-      decoration: ShapeDecoration(
+      decoration: const ShapeDecoration(
         color: AppColors.scrimSoft,
-        shape: const StadiumBorder(
+        shape: StadiumBorder(
           side: BorderSide(color: AppColors.primary, width: 1.2),
         ),
       ),
@@ -32,7 +36,7 @@ class RolePill extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Flexible(
             child: Text(
-              role,
+              label.isEmpty ? role : label,
               style: AppTextStyles.rolePill,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

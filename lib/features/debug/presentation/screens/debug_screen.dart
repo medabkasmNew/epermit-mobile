@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../core/controllers/health/health_notifier.dart';
 import '../../../../core/network/error_message.dart';
 import '../../../../core/session/session_notifier.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../auth/controllers/current_user_notifier.dart';
 import '../../../auth/controllers/logout_notifier.dart';
-
+import '../../../profile/controllers/profile_notifier.dart';
 
 /// TEMPORARY test panel for the infrastructure: health, session, tokens,
-/// whoami, refresh and logout. Replaced by the real home later.
+/// profile, refresh and logout. Only reachable in debug builds.
 class DebugScreen extends ConsumerStatefulWidget {
-  const DebugScreen ({super.key});
+  const DebugScreen({super.key});
 
   @override
-  ConsumerState<DebugScreen > createState() => _HomeScreenState();
+  ConsumerState<DebugScreen> createState() => _DebugScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<DebugScreen> {
+class _DebugScreenState extends ConsumerState<DebugScreen> {
   final List<String> _log = [];
   String _tokenInfo = '...';
 
@@ -64,14 +64,14 @@ class _HomeScreenState extends ConsumerState<DebugScreen> {
 
   // ── actions ────────────────────────────────────────────────
 
-  Future<void> _reloadWhoami() async {
-    _addLog('whoami: requesting...');
-    await ref.read(currentUserProvider.notifier).reload();
+  Future<void> _reloadProfile() async {
+    _addLog('profile: requesting...');
+    await ref.read(profileProvider.notifier).reload();
     if (!mounted) return; // the session may have ended and replaced this screen
-    final result = ref.read(currentUserProvider);
+    final result = ref.read(profileProvider);
     _addLog(result.hasError
-        ? 'whoami: ERROR ${errorMessage(result.error!)}'
-        : 'whoami: OK ${result.value?.badgeNumber}');
+        ? 'profile: ERROR ${errorMessage(result.error!)}'
+        : 'profile: OK ${result.value?.badgeNumber}');
     await _readTokens();
   }
 
@@ -90,7 +90,7 @@ class _HomeScreenState extends ConsumerState<DebugScreen> {
   Widget build(BuildContext context) {
     final health = ref.watch(healthProvider);
     final session = ref.watch(sessionProvider);
-    final user = ref.watch(currentUserProvider);
+    final profile = ref.watch(profileProvider);
     final logout = ref.watch(logoutProvider);
 
     ref.listen(logoutProvider, (_, next) {
@@ -109,6 +109,12 @@ class _HomeScreenState extends ConsumerState<DebugScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.appBackground,
+      appBar: AppBar(
+        title: const Text('Debug'),
+        backgroundColor: AppColors.appBackground,
+        foregroundColor: AppColors.textPrimary,
+        elevation: 0,
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -119,18 +125,18 @@ class _HomeScreenState extends ConsumerState<DebugScreen> {
             _Row('Tokens', _tokenInfo),
             _Row(
               'User',
-              user.isLoading
+              profile.isLoading
                   ? 'loading...'
-                  : user.hasError
-                  ? 'ERROR: ${errorMessage(user.error!)}'
-                  : user.value == null
+                  : profile.hasError
+                  ? 'ERROR: ${errorMessage(profile.error!)}'
+                  : profile.value == null
                   ? '-'
-                  : '${user.value!.fullName} · badge ${user.value!.badgeNumber} · ${user.value!.role}',
+                  : '${profile.value!.fullName} · badge ${profile.value!.badgeNumber} · ${profile.value!.roleDisplay} · level ${profile.value!.level}',
             ),
             const SizedBox(height: AppSpacing.xl),
 
             const _Title('ACTIONS'),
-            _Button('Reload whoami', _reloadWhoami),
+            _Button('Reload profile', _reloadProfile),
             _Button('Corrupt access token  (→ expect silent refresh)', _corruptAccess),
             _Button('Delete access token  (→ expect refresh first)', _deleteAccess),
             _Button('Remove ALL tokens  (→ expect session expired)', _removeAllTokens),

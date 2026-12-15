@@ -14,7 +14,9 @@ class ProfileHeader extends StatelessWidget {
     super.key,
     required this.name,
     required this.role,
+    required this.roleDisplay,
     required this.initials,
+    this.pictureUrl,
     this.onCameraTap,
     this.onNotificationsTap,
     this.onLongPress,
@@ -22,8 +24,18 @@ class ProfileHeader extends StatelessWidget {
   });
 
   final String name;
+
+  /// The stored key (e.g. "team_leader"): picks the role icon.
   final String role;
+
+  /// The readable role text, shown in the pill.
+  final String roleDisplay;
+
   final String initials;
+
+  /// Full URL of the profile picture, or null for the initials.
+  final String? pictureUrl;
+
   final VoidCallback? onCameraTap;
   final VoidCallback? onNotificationsTap;
 
@@ -73,6 +85,7 @@ class ProfileHeader extends StatelessWidget {
                             fit: BoxFit.contain,
                             child: ProfileAvatar(
                               initials: initials,
+                              pictureUrl: pictureUrl,
                               onCameraTap: onCameraTap,
                             ),
                           ),
@@ -91,7 +104,7 @@ class ProfileHeader extends StatelessWidget {
                         const SizedBox(height: AppSpacing.xs),
 
                         // Role with its own icon, then the brand line.
-                        RolePill(role: role),
+                        RolePill(role: role, label: roleDisplay),
 
                         const SizedBox(height: AppSpacing.sm),
 

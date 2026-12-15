@@ -4,22 +4,29 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
-/// Default profile picture: a gold-ringed circle with the user's initials,
-/// and a camera button on its bottom-right corner (always shown).
+/// Profile picture: a gold-ringed circle showing the user's photo, or their
+/// initials when there is no photo (or while it loads, or if it fails).
+/// A camera button sits on the bottom-right corner (always shown).
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
     super.key,
     required this.initials,
+    this.pictureUrl,
     this.onCameraTap,
   });
 
   final String initials;
 
-  /// null = the button is shown but does nothing yet (no photo upload).
+  /// Full URL of the photo, or null to show the initials.
+  final String? pictureUrl;
+
+  /// null = the button is shown but does nothing yet.
   final VoidCallback? onCameraTap;
 
   @override
   Widget build(BuildContext context) {
+    final url = pictureUrl;
+
     return SizedBox(
       width: AppSizes.avatarSize,
       height: AppSizes.avatarSize,
@@ -39,7 +46,6 @@ class ProfileAvatar extends StatelessWidget {
                 colors: [AppColors.primary, AppColors.primaryDeep],
               ),
               boxShadow: [
-                // Soft gold halo around the ring.
                 BoxShadow(
                   color: AppColors.primaryFaint,
                   blurRadius: 24,
@@ -47,9 +53,10 @@ class ProfileAvatar extends StatelessWidget {
                 ),
               ],
             ),
-            // Inner circle: dark, slightly lighter in the middle.
+            // Inner circle: dark, with the photo (or the initials) clipped to it.
             child: Container(
               alignment: Alignment.center,
+              clipBehavior: Clip.antiAlias,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
@@ -57,7 +64,21 @@ class ProfileAvatar extends StatelessWidget {
                   colors: [AppColors.surfaceRaisedTop, AppColors.surfaceDark],
                 ),
               ),
-              child: Text(initials, style: AppTextStyles.avatarInitials),
+              child: url == null
+                  ? _Initials(initials)
+                  : SizedBox.expand(
+                child: Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  // Decode at a small size: the avatar is tiny.
+                  cacheWidth: 256,
+                  // No flicker when the URL changes after an upload.
+                  gaplessPlayback: true,
+                  loadingBuilder: (context, child, progress) =>
+                  progress == null ? child : _Initials(initials),
+                  errorBuilder: (_, __, ___) => _Initials(initials),
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -68,7 +89,6 @@ class ProfileAvatar extends StatelessWidget {
               label: 'Change profile photo',
               child: Material(
                 color: AppColors.primary,
-                // Dark ring around the button separates it from the avatar ring.
                 shape: const CircleBorder(
                   side: BorderSide(color: AppColors.appBackground, width: 2),
                 ),
@@ -92,4 +112,14 @@ class ProfileAvatar extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Initials extends StatelessWidget {
+  const _Initials(this.initials);
+
+  final String initials;
+
+  @override
+  Widget build(BuildContext context) =>
+      Center(child: Text(initials, style: AppTextStyles.avatarInitials));
 }

@@ -9,9 +9,9 @@ import '../../../../core/presentation/widgets/corner_accent.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../auth/controllers/current_user_notifier.dart';
 import '../../../auth/controllers/logout_notifier.dart';
-import '../../../auth/data/current_user.dart';
+import '../../controllers/profile_notifier.dart';
+import '../../data/profile.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
 import '../widgets/profile_stats_row.dart';
@@ -21,7 +21,7 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(currentUserProvider);
+    final profile = ref.watch(profileProvider);
 
     ref.listen(logoutProvider, (_, next) {
       if (next.hasError && !next.isLoading) {
@@ -42,15 +42,15 @@ class ProfileScreen extends ConsumerWidget {
             bottom: 0,
             child: CornerAccent(corner: AccentCorner.bottomRight, size: 200),
           ),
-          user.when(
+          profile.when(
             loading: () => const Center(
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
             error: (error, _) => _LoadError(
               message: errorMessage(error),
-              onRetry: () => ref.read(currentUserProvider.notifier).reload(),
+              onRetry: () => ref.read(profileProvider.notifier).reload(),
             ),
-            data: (u) => u == null ? const SizedBox.shrink() : _Content(user: u),
+            data: (p) => p == null ? const SizedBox.shrink() : _Content(profile: p),
           ),
         ],
       ),
@@ -59,9 +59,9 @@ class ProfileScreen extends ConsumerWidget {
 }
 
 class _Content extends ConsumerWidget {
-  const _Content({required this.user});
+  const _Content({required this.profile});
 
-  final CurrentUser user;
+  final Profile profile;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,9 +71,11 @@ class _Content extends ConsumerWidget {
       slivers: [
         SliverToBoxAdapter(
           child: ProfileHeader(
-            name: user.fullName.isEmpty ? user.badgeNumber : user.fullName,
-            role: user.role,
-            initials: user.initials,
+            name: profile.fullName.isEmpty ? profile.badgeNumber : profile.fullName,
+            role: profile.role,
+            roleDisplay: profile.roleDisplay,
+            initials: profile.initials,
+            pictureUrl: profile.profilePicUrl,
             subtitle: 'TOSYALI ALGERIE',
             // Hidden entry to the debug panel, in debug builds only.
             onLongPress: kDebugMode ? () => context.push(AppRoutes.debug) : null,
@@ -95,21 +97,23 @@ class _Content extends ConsumerWidget {
                     ProfileStat(
                       icon: Icons.badge_outlined,
                       label: 'Badge',
-                      value: user.badgeNumber,
+                      value: profile.badgeNumber,
                     ),
                     ProfileStat(
                       icon: Icons.person_outline,
                       label: 'Role',
-                      value: user.role,
+                      value: profile.roleDisplay.isEmpty
+                          ? profile.role
+                          : profile.roleDisplay,
                     ),
-                    const ProfileStat(
+                    ProfileStat(
                       icon: Icons.verified_user_outlined,
                       label: 'Permits',
-                      value: '-', // comes with the profile endpoint
+                      value: '${profile.permitsNumber}',
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.xl), // minimum gap
+                const SizedBox(height: AppSpacing.md), // minimum gap
                 const Spacer(),
                 ProfileMenuTile(
                   icon: Icons.lock_outline,
